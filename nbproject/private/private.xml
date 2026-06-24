@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project-private xmlns="http://www.netbeans.org/ns/project-private/1">
+    <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
+    <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
+        <group>
+            <file>file:/D:/netbeans_project/AIInventoryManagementSystem/web/ai/dashboard.jsp</file>
+            <file>file:/D:/netbeans_project/AIInventoryManagementSystem/src/java/com/aiinventory/controller/AIInsightServlet.java</file>
+            <file>file:/D:/netbeans_project/AIInventoryManagementSystem/src/java/com/aiinventory/dao/AIInsightDAO.java</file>
+            <file>file:/D:/netbeans_project/AIInventoryManagementSystem/src/java/com/aiinventory/model/AIInsight.java</file>
+            <file>file:/D:/netbeans_project/AIInventoryManagementSystem/src/java/com/aiinventory/model/Alert.java</file>
+            <file>file:/D:/netbeans_project/AIInventoryManagementSystem/web/includes/header.jsp</file>
+            <file>file:/D:/netbeans_project/AIInventoryManagementSystem/web/includes/sidebar.jsp</file>
+            <file>file:/D:/netbeans_project/AIInventoryManagementSystem/web/ai/restock.jsp</file>
+            <file>file:/D:/netbeans_project/AIInventoryManagementSystem/web/ai/sales-trend.jsp</file>
+            <file>file:/D:/netbeans_project/AIInventoryManagementSystem/web/ai/alerts.jsp</file>
+            <file>file:/D:/netbeans_project/AIInventoryManagementSystem/web/ai/dead-stock.jsp</file>
+            <file>file:/D:/netbeans_project/AIInventoryManagementSystem/web/ai/analytics.jsp</file>
+        </group>
+    </open-files>
+</project-private>
