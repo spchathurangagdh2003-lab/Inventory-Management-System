@@ -3,6 +3,7 @@ package com.aiinventory.dao;
 import com.aiinventory.model.Sale;
 import com.aiinventory.model.SaleItem;
 import com.aiinventory.util.DBConnection;
+import com.aiinventory.util.LogUtil;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;

@@ -282,7 +282,7 @@ img {
 .dashboard-card h4,
 .report-card h4 {
     color: #6b7280;
-    font-size: 15px;
+    font-size: 20px;
 }
 
 .card h1,
@@ -924,4 +924,288 @@ canvas {
 .recommend-text{
     color:#2563eb;
     font-weight:700;
+}
+
+/* =====================================================
+   RESPONSIVE UI FIXES
+   AI Inventory Management System
+   ===================================================== */
+
+/* General safety */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+/* Images and charts should not overflow */
+img,
+canvas {
+    max-width: 100%;
+}
+
+/* Header mobile button */
+.mobile-menu-btn {
+    display: none;
+    border: none;
+    background: #1e293b;
+    color: #ffffff;
+    font-size: 22px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-right: 12px;
+}
+
+/* Make tables responsive */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* Form responsiveness */
+.form-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.form-row .form-group {
+    flex: 1 1 250px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+}
+
+/* Card/grid responsiveness */
+.dashboard-cards,
+.stats-cards,
+.card-grid,
+.report-cards,
+.ai-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+}
+
+/* Chart container responsiveness */
+.chart-container,
+.chart-box {
+    width: 100%;
+    overflow-x: auto;
+}
+
+/* =====================================================
+   TABLET VIEW
+   ===================================================== */
+@media screen and (max-width: 992px) {
+
+    .sidebar {
+        width: 220px;
+    }
+
+    .main {
+        margin-left: 220px;
+    }
+
+    .content {
+        padding: 15px;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    .header h2 {
+        font-size: 20px;
+    }
+}
+
+/* =====================================================
+   MOBILE VIEW
+   ===================================================== */
+@media screen and (max-width: 768px) {
+
+    .mobile-menu-btn {
+        display: inline-block;
+    }
+
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: -260px;
+        width: 240px;
+        height: 100vh;
+        z-index: 999;
+        transition: left 0.3s ease;
+        overflow-y: auto;
+    }
+
+    .sidebar.active {
+        left: 0;
+    }
+
+    .main {
+        margin-left: 0 !important;
+        width: 100%;
+    }
+
+    .header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 12px 15px;
+        flex-wrap: wrap;
+    }
+
+    .header h2 {
+        font-size: 18px;
+        flex: 1;
+    }
+
+    .header-right {
+        width: 100%;
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .content {
+        padding: 12px;
+    }
+
+    .card {
+        padding: 15px;
+        margin-bottom: 15px;
+    }
+
+    .card h2,
+    .card h3 {
+        font-size: 20px;
+    }
+
+    .dashboard-cards,
+    .stats-cards,
+    .card-grid,
+    .report-cards,
+    .ai-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .form-group {
+        width: 100%;
+    }
+
+    input,
+    select,
+    textarea,
+    button {
+        font-size: 15px;
+    }
+
+    .btn,
+    .btn-login,
+    button[type="submit"] {
+        width: 100%;
+        margin-top: 8px;
+    }
+
+    table {
+        min-width: 700px;
+    }
+
+    .table-responsive {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .login-container {
+        padding: 15px;
+    }
+
+    .login-box,
+    .login-card {
+        width: 100%;
+        max-width: 380px;
+    }
+}
+
+/* =====================================================
+   SMALL MOBILE VIEW
+   ===================================================== */
+@media screen and (max-width: 480px) {
+
+    .header h2 {
+        font-size: 16px;
+    }
+
+    .content {
+        padding: 10px;
+    }
+
+    .card {
+        padding: 12px;
+    }
+
+    .card h2,
+    .card h3 {
+        font-size: 18px;
+    }
+
+    .sidebar {
+        width: 220px;
+    }
+
+    input,
+    select,
+    textarea {
+        padding: 10px;
+    }
+
+    .btn,
+    .btn-login {
+        padding: 10px;
+    }
+}
+
+/* Error and success messages */
+.error-msg {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+    padding: 12px 14px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+.success-msg {
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+    padding: 12px 14px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-size: 14px;
 }

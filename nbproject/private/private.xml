@@ -15,6 +15,14 @@
             <file>file:/D:/netbeans_project/AIInventoryManagementSystem/web/ai/alerts.jsp</file>
             <file>file:/D:/netbeans_project/AIInventoryManagementSystem/web/ai/dead-stock.jsp</file>
             <file>file:/D:/netbeans_project/AIInventoryManagementSystem/web/ai/analytics.jsp</file>
+            <file>file:/D:/netbeans_project/AIInventoryManagementSystem/src/java/com/aiinventory/filter/AuthorizationFilter.java</file>
+            <file>file:/D:/netbeans_project/AIInventoryManagementSystem/web/unauthorized.jsp</file>
+            <file>file:/D:/netbeans_project/AIInventoryManagementSystem/src/java/com/aiinventory/controller/LoginServlet.java</file>
+            <file>file:/D:/netbeans_project/AIInventoryManagementSystem/web/login.jsp</file>
+            <file>file:/D:/netbeans_project/AIInventoryManagementSystem/src/java/com/aiinventory/api/DashboardApiServlet.java</file>
+            <file>file:/D:/netbeans_project/AIInventoryManagementSystem/src/java/com/aiinventory/api/ProductApiServlet.java</file>
+            <file>file:/D:/netbeans_project/AIInventoryManagementSystem/src/java/com/aiinventory/api/AIPredictionApiServlet.java</file>
+            <file>file:/D:/netbeans_project/AIInventoryManagementSystem/src/java/com/aiinventory/util/JsonUtil.java</file>
         </group>
     </open-files>
 </project-private>

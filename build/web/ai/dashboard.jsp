@@ -188,7 +188,7 @@
     <div class="ai-grid">
 
         <div class="ai-card">
-            <h3>📦 Smart Restock Prediction</h3>
+            <h3>Smart Restock Prediction</h3>
             <div class="ai-count"><%= restockCount %></div>
             <p>Predict products that may run out soon and recommend restock quantity.</p>
 
@@ -199,7 +199,7 @@
         </div>
 
         <div class="ai-card">
-            <h3>🚀 Product Analysis</h3>
+            <h3>Product Analysis</h3>
             <div class="ai-count"><%= productAnalysisCount %></div>
             <p>Analyze fast-moving, slow-moving, and normal products.</p>
 
@@ -210,7 +210,7 @@
         </div>
 
         <div class="ai-card">
-            <h3>📈 Sales Trend Analysis</h3>
+            <h3>Sales Trend Analysis</h3>
             <div class="ai-count">AI</div>
             <p>Compare previous month and current month sales performance.</p>
 
@@ -221,7 +221,7 @@
         </div>
 
         <div class="ai-card">
-            <h3>🚨 Intelligent Alerts</h3>
+            <h3>Intelligent Alerts</h3>
             <div class="ai-count"><%= alertCount %></div>
             <p>View low stock, overstock, expiry, and sales warning alerts.</p>
 
@@ -232,7 +232,7 @@
         </div>
 
         <div class="ai-card">
-            <h3>🛑 Dead Stock Detection</h3>
+            <h3>Dead Stock Detection</h3>
             <div class="ai-count"><%= deadStockCount %></div>
             <p>Detect products with no sales or very low sales movement.</p>
 
@@ -247,7 +247,7 @@
     <div class="two-column">
 
         <div class="modern-section">
-            <h3>📊 AI Features Summary Chart</h3>
+            <h3>AI Features Summary Chart</h3>
 
             <div class="chart-box">
                 <canvas id="aiSummaryChart"></canvas>
@@ -255,7 +255,7 @@
         </div>
 
         <div class="modern-section">
-            <h3>📈 Sales Trend Summary</h3>
+            <h3>Sales Trend Summary</h3>
 
             <div class="trend-box">
                 <span>AI Trend</span>

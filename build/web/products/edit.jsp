@@ -43,6 +43,7 @@
         <div class="card">
 
             <h2>Edit Product</h2>
+            <%@ include file="/includes/messages.jsp" %>
 
             <form action="<%= request.getContextPath() %>/ProductServlet"
                   method="post">

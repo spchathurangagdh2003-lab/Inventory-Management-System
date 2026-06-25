@@ -38,6 +38,7 @@
         <div class="page-header">
 
             <h2>Category Management</h2>
+            <%@ include file="/includes/messages.jsp" %>
 
             <div>
                 <a href="<%= request.getContextPath() %>/DashboardServlet"

@@ -2,6 +2,7 @@ package com.aiinventory.dao;
 
 import com.aiinventory.model.Category;
 import com.aiinventory.util.DBConnection;
+import com.aiinventory.util.LogUtil;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;

@@ -86,7 +86,7 @@
     </a>
 
     <div class="page-title">
-        <h2>🛑 Dead Stock Detection</h2>
+        <h2>Dead Stock Detection</h2>
         <p>AI identifies products that have no sales records or very low demand.</p>
     </div>
 

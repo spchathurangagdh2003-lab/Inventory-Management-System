@@ -1,6 +1,7 @@
 package com.aiinventory.controller;
 
 import com.aiinventory.dao.AIInsightDAO;
+import com.aiinventory.util.LogUtil;
 
 import java.io.IOException;
 
@@ -30,51 +31,65 @@ public class AIInsightServlet extends HttpServlet {
             return;
         }
 
-        aiInsightDAO.generateAIInsights();
+        try {
 
-        String action = request.getParameter("action");
+            aiInsightDAO.generateAIInsights();
 
-        if (action == null || action.trim().isEmpty()) {
-            action = "dashboard";
-        }
+            String action = request.getParameter("action");
 
-        switch (action) {
+            if (action == null || action.trim().isEmpty()) {
+                action = "dashboard";
+            }
 
-            case "dashboard":
-                showDashboardPage(request, response);
-                break;
+            switch (action) {
 
-            case "restock":
-                showRestockPage(request, response);
-                break;
+                case "dashboard":
+                    showDashboardPage(request, response);
+                    break;
 
-            case "productAnalysis":
-                showProductAnalysisPage(request, response);
-                break;
+                case "restock":
+                    showRestockPage(request, response);
+                    break;
 
-            case "salesTrend":
-                showSalesTrendPage(request, response);
-                break;
+                case "productAnalysis":
+                    showProductAnalysisPage(request, response);
+                    break;
 
-            case "alerts":
-                showAlertsPage(request, response);
-                break;
+                case "salesTrend":
+                    showSalesTrendPage(request, response);
+                    break;
 
-            case "deadStock":
-                showDeadStockPage(request, response);
-                break;
+                case "alerts":
+                    showAlertsPage(request, response);
+                    break;
 
-            case "prediction":
-                showRestockPage(request, response);
-                break;
+                case "deadStock":
+                    showDeadStockPage(request, response);
+                    break;
 
-            case "analytics":
-                showProductAnalysisPage(request, response);
-                break;
+                case "prediction":
+                    showRestockPage(request, response);
+                    break;
 
-            default:
-                showDashboardPage(request, response);
-                break;
+                case "analytics":
+                    showProductAnalysisPage(request, response);
+                    break;
+
+                default:
+                    showDashboardPage(request, response);
+                    break;
+            }
+
+        } catch (Exception e) {
+
+            LogUtil.error(AIInsightServlet.class,
+                    "Error occurred while processing AI insight request", e);
+
+            request.getSession().setAttribute("error",
+                    "Something went wrong while loading AI insights. Please try again.");
+
+            response.sendRedirect(request.getContextPath()
+                    + "/DashboardServlet");
         }
     }
 

@@ -35,6 +35,7 @@
         <div class="card">
 
             <h2>Product Management</h2>
+            <%@ include file="/includes/messages.jsp" %>
 
             <div class="top-bar">
 

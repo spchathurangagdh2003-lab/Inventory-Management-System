@@ -4,6 +4,7 @@ import com.aiinventory.util.DBConnection;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import com.aiinventory.util.LogUtil;
 
 public class ReportDAO {
 

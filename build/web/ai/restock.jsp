@@ -96,7 +96,7 @@
     </a>
 
     <div class="page-title">
-        <h2>📦 Smart Restock Prediction</h2>
+        <h2>Smart Restock Prediction</h2>
         <p>AI analyzes current stock, reorder level, and sales quantity to suggest restocking.</p>
     </div>
 

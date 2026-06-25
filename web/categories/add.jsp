@@ -98,7 +98,12 @@ function toggleCustomCategory() {
 }
 </script>
 
-               
+        <div class="form-group">
+                    <label>Description</label>
+
+                    <textarea name="description"
+                              rows="4"></textarea>
+                </div>
 
                 <div class="form-group">
                     <label>Status</label>

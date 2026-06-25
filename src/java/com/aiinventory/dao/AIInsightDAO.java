@@ -3,6 +3,7 @@ package com.aiinventory.dao;
 import com.aiinventory.model.AIInsight;
 import com.aiinventory.model.Alert;
 import com.aiinventory.util.DBConnection;
+import com.aiinventory.util.LogUtil;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -13,8 +14,19 @@ import java.util.List;
 public class AIInsightDAO {
 
     public void generateAIInsights() {
-        generateAIPredictions();
-        generateIntelligentAlerts();
+
+        try {
+            generateAIPredictions();
+            generateIntelligentAlerts();
+
+            LogUtil.info(AIInsightDAO.class,
+                    "AI insights and alerts generated successfully.");
+
+        } catch (Exception e) {
+
+            LogUtil.error(AIInsightDAO.class,
+                    "Error occurred while generating AI insights.", e);
+        }
     }
 
     public void generateAIPredictions() {
@@ -45,8 +57,8 @@ public class AIInsightDAO {
                 "LEFT JOIN sale_items si ON p.product_id = si.product_id " +
                 "GROUP BY p.product_id, p.product_name, p.quantity, p.reorder_level";
 
-        executeUpdate(deleteSql);
-        executeUpdate(insertSql);
+        executeUpdate(deleteSql, "Delete old AI predictions");
+        executeUpdate(insertSql, "Insert new AI predictions");
     }
 
     public void generateIntelligentAlerts() {
@@ -101,11 +113,11 @@ public class AIInsightDAO {
                 "AND NOT EXISTS (SELECT 1 FROM alerts a " +
                 "WHERE a.alert_type='SALES_DROP' AND a.status='NEW')";
 
-        executeUpdate(lowStockSql);
-        executeUpdate(outOfStockSql);
-        executeUpdate(overStockSql);
-        executeUpdate(expirySql);
-        executeUpdate(salesDropSql);
+        executeUpdate(lowStockSql, "Generate low stock alerts");
+        executeUpdate(outOfStockSql, "Generate out of stock alerts");
+        executeUpdate(overStockSql, "Generate over stock alerts");
+        executeUpdate(expirySql, "Generate expiring product alerts");
+        executeUpdate(salesDropSql, "Generate sales drop alerts");
     }
 
     public List<AIInsight> getRestockPredictions() {
@@ -120,10 +132,11 @@ public class AIInsightDAO {
                 "GROUP BY p.product_id, p.product_name, p.quantity, p.reorder_level " +
                 "ORDER BY p.quantity ASC";
 
-        try {
-            Connection con = DBConnection.getConnection();
-            PreparedStatement ps = con.prepareStatement(sql);
-            ResultSet rs = ps.executeQuery();
+        try (
+                Connection con = DBConnection.getConnection();
+                PreparedStatement ps = con.prepareStatement(sql);
+                ResultSet rs = ps.executeQuery()
+        ) {
 
             while (rs.next()) {
 
@@ -178,13 +191,10 @@ public class AIInsightDAO {
                 }
             }
 
-            rs.close();
-            ps.close();
-            con.close();
-
         } catch (Exception e) {
-            System.out.println("AI Restock Prediction Error");
-            e.printStackTrace();
+
+            LogUtil.error(AIInsightDAO.class,
+                    "AI restock prediction loading error.", e);
         }
 
         return list;
@@ -202,10 +212,11 @@ public class AIInsightDAO {
                 "GROUP BY p.product_id, p.product_name, p.quantity, p.reorder_level " +
                 "ORDER BY total_sold DESC";
 
-        try {
-            Connection con = DBConnection.getConnection();
-            PreparedStatement ps = con.prepareStatement(sql);
-            ResultSet rs = ps.executeQuery();
+        try (
+                Connection con = DBConnection.getConnection();
+                PreparedStatement ps = con.prepareStatement(sql);
+                ResultSet rs = ps.executeQuery()
+        ) {
 
             while (rs.next()) {
 
@@ -220,21 +231,25 @@ public class AIInsightDAO {
                 insight.setTotalSold(totalSold);
 
                 if (totalSold == 0) {
+
                     insight.setInsightType("Dead Stock");
                     insight.setMessage(rs.getString("product_name") + " has no sales records.");
                     insight.setRecommendation("Apply discount or avoid restocking.");
 
                 } else if (totalSold >= 50) {
+
                     insight.setInsightType("Fast Moving Product");
                     insight.setMessage(rs.getString("product_name") + " is selling fast.");
                     insight.setRecommendation("Increase stock and monitor weekly demand.");
 
                 } else if (totalSold <= 5) {
+
                     insight.setInsightType("Slow Moving Product");
                     insight.setMessage(rs.getString("product_name") + " has low sales movement.");
                     insight.setRecommendation("Use promotions or reduce future purchasing.");
 
                 } else {
+
                     insight.setInsightType("Normal Product");
                     insight.setMessage(rs.getString("product_name") + " has normal sales performance.");
                     insight.setRecommendation("Maintain current stock level.");
@@ -243,13 +258,10 @@ public class AIInsightDAO {
                 list.add(insight);
             }
 
-            rs.close();
-            ps.close();
-            con.close();
-
         } catch (Exception e) {
-            System.out.println("AI Product Analysis Error");
-            e.printStackTrace();
+
+            LogUtil.error(AIInsightDAO.class,
+                    "AI fast/slow moving product analysis error.", e);
         }
 
         return list;
@@ -267,10 +279,11 @@ public class AIInsightDAO {
                 "GROUP BY p.product_id, p.product_name, p.quantity, p.reorder_level " +
                 "HAVING total_sold = 0";
 
-        try {
-            Connection con = DBConnection.getConnection();
-            PreparedStatement ps = con.prepareStatement(sql);
-            ResultSet rs = ps.executeQuery();
+        try (
+                Connection con = DBConnection.getConnection();
+                PreparedStatement ps = con.prepareStatement(sql);
+                ResultSet rs = ps.executeQuery()
+        ) {
 
             while (rs.next()) {
 
@@ -288,13 +301,10 @@ public class AIInsightDAO {
                 list.add(insight);
             }
 
-            rs.close();
-            ps.close();
-            con.close();
-
         } catch (Exception e) {
-            System.out.println("AI Dead Stock Error");
-            e.printStackTrace();
+
+            LogUtil.error(AIInsightDAO.class,
+                    "AI dead stock product loading error.", e);
         }
 
         return list;
@@ -302,30 +312,39 @@ public class AIInsightDAO {
 
     public String getSalesTrendInsight() {
 
-        double today = getTodaySales();
-        double yesterday = getYesterdaySales();
-        double currentWeek = getCurrentWeekSales();
-        double previousWeek = getPreviousWeekSales();
-        double currentMonth = getCurrentMonthSales();
-        double previousMonth = getPreviousMonthSales();
+        try {
+            double today = getTodaySales();
+            double yesterday = getYesterdaySales();
+            double currentWeek = getCurrentWeekSales();
+            double previousWeek = getPreviousWeekSales();
+            double currentMonth = getCurrentMonthSales();
+            double previousMonth = getPreviousMonthSales();
 
-        String message = "";
+            String message = "";
 
-        message += getTrendText("Daily", today, yesterday) + " ";
-        message += getTrendText("Weekly", currentWeek, previousWeek) + " ";
-        message += getTrendText("Monthly", currentMonth, previousMonth) + " ";
+            message += getTrendText("Daily", today, yesterday) + " ";
+            message += getTrendText("Weekly", currentWeek, previousWeek) + " ";
+            message += getTrendText("Monthly", currentMonth, previousMonth) + " ";
 
-        double predictedNextMonth = currentMonth;
+            double predictedNextMonth = currentMonth;
 
-        if (previousMonth > 0) {
-            double growth = (currentMonth - previousMonth) / previousMonth;
-            predictedNextMonth = currentMonth + (currentMonth * growth);
+            if (previousMonth > 0) {
+                double growth = (currentMonth - previousMonth) / previousMonth;
+                predictedNextMonth = currentMonth + (currentMonth * growth);
+            }
+
+            message += "Predicted next month sales: Rs. "
+                    + String.format("%.2f", predictedNextMonth) + ".";
+
+            return message;
+
+        } catch (Exception e) {
+
+            LogUtil.error(AIInsightDAO.class,
+                    "Sales trend insight generation error.", e);
+
+            return "Unable to generate sales trend insight at the moment.";
         }
-
-        message += "Predicted next month sales: Rs. "
-                + String.format("%.2f", predictedNextMonth) + ".";
-
-        return message;
     }
 
     private String getTrendText(String period,
@@ -346,61 +365,65 @@ public class AIInsightDAO {
     public double getTodaySales() {
         return getSalesBySql(
                 "SELECT IFNULL(SUM(net_amount),0) AS total " +
-                "FROM sales WHERE DATE(sale_date)=CURDATE()");
+                "FROM sales WHERE DATE(sale_date)=CURDATE()",
+                "today sales");
     }
 
     public double getYesterdaySales() {
         return getSalesBySql(
                 "SELECT IFNULL(SUM(net_amount),0) AS total " +
-                "FROM sales WHERE DATE(sale_date)=DATE_SUB(CURDATE(), INTERVAL 1 DAY)");
+                "FROM sales WHERE DATE(sale_date)=DATE_SUB(CURDATE(), INTERVAL 1 DAY)",
+                "yesterday sales");
     }
 
     public double getCurrentWeekSales() {
         return getSalesBySql(
                 "SELECT IFNULL(SUM(net_amount),0) AS total " +
-                "FROM sales WHERE YEARWEEK(sale_date,1)=YEARWEEK(CURDATE(),1)");
+                "FROM sales WHERE YEARWEEK(sale_date,1)=YEARWEEK(CURDATE(),1)",
+                "current week sales");
     }
 
     public double getPreviousWeekSales() {
         return getSalesBySql(
                 "SELECT IFNULL(SUM(net_amount),0) AS total " +
-                "FROM sales WHERE YEARWEEK(sale_date,1)=YEARWEEK(DATE_SUB(CURDATE(), INTERVAL 1 WEEK),1)");
+                "FROM sales WHERE YEARWEEK(sale_date,1)=YEARWEEK(DATE_SUB(CURDATE(), INTERVAL 1 WEEK),1)",
+                "previous week sales");
     }
 
     public double getCurrentMonthSales() {
         return getSalesBySql(
                 "SELECT IFNULL(SUM(net_amount),0) AS total " +
                 "FROM sales WHERE MONTH(sale_date)=MONTH(CURDATE()) " +
-                "AND YEAR(sale_date)=YEAR(CURDATE())");
+                "AND YEAR(sale_date)=YEAR(CURDATE())",
+                "current month sales");
     }
 
     public double getPreviousMonthSales() {
         return getSalesBySql(
                 "SELECT IFNULL(SUM(net_amount),0) AS total " +
                 "FROM sales WHERE MONTH(sale_date)=MONTH(DATE_SUB(CURDATE(), INTERVAL 1 MONTH)) " +
-                "AND YEAR(sale_date)=YEAR(DATE_SUB(CURDATE(), INTERVAL 1 MONTH))");
+                "AND YEAR(sale_date)=YEAR(DATE_SUB(CURDATE(), INTERVAL 1 MONTH))",
+                "previous month sales");
     }
 
-    private double getSalesBySql(String sql) {
+    private double getSalesBySql(String sql, String logContext) {
 
         double total = 0;
 
-        try {
-            Connection con = DBConnection.getConnection();
-            PreparedStatement ps = con.prepareStatement(sql);
-            ResultSet rs = ps.executeQuery();
+        try (
+                Connection con = DBConnection.getConnection();
+                PreparedStatement ps = con.prepareStatement(sql);
+                ResultSet rs = ps.executeQuery()
+        ) {
 
             if (rs.next()) {
                 total = rs.getDouble("total");
             }
 
-            rs.close();
-            ps.close();
-            con.close();
-
         } catch (Exception e) {
-            System.out.println("Sales Trend SQL Error");
-            e.printStackTrace();
+
+            LogUtil.error(AIInsightDAO.class,
+                    "Sales trend SQL error while loading " + logContext + ".", e);
         }
 
         return total;
@@ -414,10 +437,11 @@ public class AIInsightDAO {
                 "SELECT * FROM alerts " +
                 "ORDER BY created_at DESC";
 
-        try {
-            Connection con = DBConnection.getConnection();
-            PreparedStatement ps = con.prepareStatement(sql);
-            ResultSet rs = ps.executeQuery();
+        try (
+                Connection con = DBConnection.getConnection();
+                PreparedStatement ps = con.prepareStatement(sql);
+                ResultSet rs = ps.executeQuery()
+        ) {
 
             while (rs.next()) {
 
@@ -433,32 +457,31 @@ public class AIInsightDAO {
                 list.add(alert);
             }
 
-            rs.close();
-            ps.close();
-            con.close();
-
         } catch (Exception e) {
-            System.out.println("Get Alerts Error");
-            e.printStackTrace();
+
+            LogUtil.error(AIInsightDAO.class,
+                    "Alert loading error.", e);
         }
 
         return list;
     }
 
-    private void executeUpdate(String sql) {
+    private void executeUpdate(String sql, String logContext) {
 
-        try {
-            Connection con = DBConnection.getConnection();
-            PreparedStatement ps = con.prepareStatement(sql);
+        try (
+                Connection con = DBConnection.getConnection();
+                PreparedStatement ps = con.prepareStatement(sql)
+        ) {
 
             ps.executeUpdate();
 
-            ps.close();
-            con.close();
+            LogUtil.info(AIInsightDAO.class,
+                    logContext + " completed successfully.");
 
         } catch (Exception e) {
-            System.out.println("AI Auto Generate Error");
-            e.printStackTrace();
+
+            LogUtil.error(AIInsightDAO.class,
+                    "AI auto generation error: " + logContext, e);
         }
     }
 }

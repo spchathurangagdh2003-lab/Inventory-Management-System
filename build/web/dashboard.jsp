@@ -93,7 +93,7 @@
         .stat-card h3 {
             margin: 0;
             color: #64748b;
-            font-size: 14px;
+            font-size: 20px;
             font-weight: 700;
         }
 
@@ -166,55 +166,48 @@
 
         <div class="dashboard-hero">
             <h2>AI Inventory Dashboard</h2>
+            <%@ include file="/includes/messages.jsp" %>
             <p>Smart inventory, sales analytics, AI predictions and business insights</p>
         </div>
 
         <div class="stat-grid">
 
             <div class="stat-card">
-                <div class="stat-icon">📦</div>
                 <h3>Total Products</h3>
                 <h1><%= totalProducts %></h1>
             </div>
 
             <div class="stat-card">
-                <div class="stat-icon">🏬</div>
                 <h3>Available Stock</h3>
                 <h1><%= totalStock %></h1>
             </div>
 
             <div class="stat-card">
-                <div class="stat-icon">💰</div>
                 <h3>Today Sales</h3>
                 <h1>Rs. <%= todaySales %></h1>
             </div>
 
             <div class="stat-card">
-                <div class="stat-icon">🤖</div>
                 <h3>AI Alerts</h3>
                 <h1><%= aiAlerts %></h1>
             </div>
 
             <div class="stat-card">
-                <div class="stat-icon">⚠️</div>
                 <h3>Low Stock Products</h3>
                 <h1><%= lowStockProducts %></h1>
             </div>
 
             <div class="stat-card">
-                <div class="stat-icon">📈</div>
                 <h3>Monthly Sales</h3>
                 <h1>Rs. <%= monthlySales %></h1>
             </div>
 
             <div class="stat-card">
-                <div class="stat-icon">💹</div>
                 <h3>Total Profit</h3>
                 <h1>Rs. <%= totalProfit %></h1>
             </div>
 
             <div class="stat-card">
-                <div class="stat-icon">🧾</div>
                 <h3>Total Sales Count</h3>
                 <h1><%= totalSalesCount %></h1>
             </div>

@@ -106,7 +106,7 @@
     </a>
 
     <div class="page-title">
-        <h2>🚨 Intelligent Alerts</h2>
+        <h2>Intelligent Alerts</h2>
         <p>AI generates alerts for low stock, out of stock, overstock, expiry, and sales drops.</p>
     </div>
 

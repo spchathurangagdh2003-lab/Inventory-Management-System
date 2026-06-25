@@ -35,6 +35,7 @@
         <div class="card">
 
             <h2>Add New Product</h2>
+            <%@ include file="/includes/messages.jsp" %>
 
             <form action="${pageContext.request.contextPath}/ProductServlet"
                   method="post">

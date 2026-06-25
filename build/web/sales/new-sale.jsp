@@ -39,6 +39,7 @@
 
 <div class="page-header">
     <h2>Sales Management</h2>
+    <%@ include file="/includes/messages.jsp" %>
 
     <a href="<%= request.getContextPath() %>/DashboardServlet"
        class="btn btn-dashboard">

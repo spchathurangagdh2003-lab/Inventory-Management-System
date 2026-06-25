@@ -18,60 +18,60 @@
         <span class="menu-title">MAIN MENU</span>
 
         <a href="${pageContext.request.contextPath}/DashboardServlet">
-            📊 Dashboard
+            Dashboard
         </a>
 
         <a href="${pageContext.request.contextPath}/ProductServlet?action=list">
-            📦 Products
+            Products
         </a>
 
         <a href="${pageContext.request.contextPath}/CategoryServlet?action=list">
-            🏷 Categories
+            Categories
         </a>
 
         <a href="${pageContext.request.contextPath}/InventoryServlet?action=list">
-            📋 Inventory
+            Inventory
         </a>
 
         <a href="${pageContext.request.contextPath}/SaleServlet?action=new">
-            💰 Sales
+            Sales
         </a>
 
         <a href="${pageContext.request.contextPath}/ReportServlet">
-            📈 Reports
+            Reports
         </a>
 
         <span class="menu-title">ARTIFICIAL INTELLIGENCE</span>
 
         <a href="${pageContext.request.contextPath}/AIInsightServlet?action=dashboard">
-            🤖 AI Dashboard
+            AI Dashboard
         </a>
 
         <a href="${pageContext.request.contextPath}/AIInsightServlet?action=restock">
-            📦 Restock Prediction
+            Restock Prediction
         </a>
 
         <a href="${pageContext.request.contextPath}/AIInsightServlet?action=productAnalysis">
-            🚀 Product Analysis
+            Product Analysis
         </a>
 
         <a href="${pageContext.request.contextPath}/AIInsightServlet?action=salesTrend">
-            📈 Sales Trend
+            Sales Trend
         </a>
 
         <a href="${pageContext.request.contextPath}/AIInsightServlet?action=alerts">
-            🚨 AI Alerts
+            AI Alerts
         </a>
 
         <a href="${pageContext.request.contextPath}/AIInsightServlet?action=deadStock">
-            🛑 Dead Stock
+            Dead Stock
         </a>
 
         <span class="menu-title">ACCOUNT</span>
 
         <a class="logout-btn"
            href="${pageContext.request.contextPath}/logout">
-            🚪 Logout
+            Logout
         </a>
 
     </div>

@@ -94,7 +94,7 @@
     </a>
 
     <div class="page-title">
-        <h2>📈 Sales Trend Analysis</h2>
+        <h2>Sales Trend Analysis</h2>
         <p>AI compares sales performance and predicts future trend.</p>
     </div>
 
